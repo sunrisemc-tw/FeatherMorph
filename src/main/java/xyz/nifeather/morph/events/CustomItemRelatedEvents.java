@@ -274,11 +274,15 @@ public class CustomItemRelatedEvents extends MorphPluginObject implements Listen
         }
 
         // 获取显示名
-        Component displayName = switch (entityClicked)
+        Component displayName;
+        if (entityClicked instanceof Player playerEntity)
         {
-            case Player playerEntity -> Component.text(playerEntity.getName());
-            case Entity entity -> Component.translatable(entity.getType().translationKey());
-        };
+            displayName = Component.text(playerEntity.getName());
+        }
+        else
+        {
+            displayName = Component.translatable(entityClicked.getType().translationKey());
+        }
 
         // 设置物品
         if (player.getGameMode() != GameMode.CREATIVE)

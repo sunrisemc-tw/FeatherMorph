@@ -63,7 +63,7 @@ public class HealsFromEntityAbility extends MorphAbility<HealsFromEntityOption>
 
         if (cache != null) return cache;
 
-        cache = EntityType.byString(identifier).orElse(null);
+        cache = EntityTypeUtils.getNmsType(identifier);
         stringEntityTypeMap.put(identifier, cache);
 
         return cache;
@@ -118,7 +118,7 @@ public class HealsFromEntityAbility extends MorphAbility<HealsFromEntityOption>
 
                     var sources = nmsRecord.nmsWorld().damageSources();
 
-                    var source = beamTarget.getType().equals(EntityType.END_CRYSTAL)
+                    var source = beamTarget.getType().equals(EntityTypeUtils.getNmsType(org.bukkit.entity.EntityType.END_CRYSTAL))
                             ? sources.explosion(beamTarget, damager)
                             : new DamageSource(sources.magic().typeHolder(), beamTarget, damager);
 

@@ -63,7 +63,11 @@ public class MasterVanillaMessageStore extends BasicVanillaMessageStore //todo: 
     public Component getComponent(String key, @Nullable String defaultValue, @Nullable String locale)
     {
         var msg = get(key, defaultValue, locale);
-        return msg == null ? Component.translatable(key) : Component.text(msg);
+
+        if (msg == null)
+            return Component.translatable(key);
+
+        return Component.text(msg);
     }
 
     @Override
